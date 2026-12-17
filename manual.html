@@ -809,6 +809,10 @@ body{background-image:linear-gradient(rgba(47,85,151,.05) 1px,transparent 1px),l
           <span class="hidden sm:inline">Actividades y Tareas</span><span class="sm:hidden">Actividades</span>
           <span id="navProgressBadge" class="badge">0/4</span>
         </button>
+        <button id="mainTab_tomo1" onclick="switchMainSection('tomo1')" class="tab">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" /></svg>
+          <span class="hidden sm:inline">Tareas Tomo 1</span><span class="sm:hidden">Tomo 1</span>
+        </button>
         <a id="mainTab_group" href="grupo.html" class="tab">
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z" /></svg>
           <span class="hidden sm:inline">Grupo y Contacto</span><span class="sm:hidden">Grupo</span>
@@ -982,6 +986,74 @@ body{background-image:linear-gradient(rgba(47,85,151,.05) 1px,transparent 1px),l
             </svg>
             <span id="submitTopicBtnText">Enviar Cuestionario del Tema 6</span>
           </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- APARTADO 2B: ENTREGA DE TAREAS EN PDF DEL TOMO 1 (GOOGLE DRIVE)           -->
+    <!-- ========================================================================= -->
+    <section id="section_tomo1" class="hidden space-y-6 animate-fade">
+      <div class="bg-gradient-to-r from-upse-navy to-slate-800 text-white rounded-2xl p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-[11px] uppercase tracking-wider font-bold text-amber-300">Carpeta Google Drive · Tareas_Tomo_1_UPSE</span>
+          <h2 class="text-xl font-extrabold mt-0.5">Entrega de Tareas · Tomo 1 (PDF)</h2>
+          <p class="text-xs text-slate-300 mt-1">Sube únicamente tus archivos en formato PDF. El sistema identifica automáticamente tu usuario y nombre desde tu sesión activa.</p>
+        </div>
+        <div class="flex items-center gap-2 bg-white/10 border border-white/15 rounded-xl px-4 py-2.5 shrink-0">
+          <svg class="w-5 h-5 text-amber-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+          <div class="text-xs leading-tight">
+            <div id="tomo1SessionName" class="font-bold text-white">—</div>
+            <div id="tomo1SessionMeta" class="text-[11px] text-slate-300">Sesión identificada</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Zona de carga de PDFs -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm sm:text-base font-extrabold text-upse-navy">1. Selecciona tus PDFs del Tomo 1</h3>
+            <p class="text-xs text-slate-500">Solo se aceptan archivos <strong>.pdf</strong> (máximo 8 MB por archivo). Puedes seleccionar uno o varios a la vez.</p>
+          </div>
+        </div>
+
+        <label id="tomo1DropZone" for="tomo1FileInput" class="block border-2 border-dashed border-slate-300 hover:border-upse-navy rounded-2xl p-6 sm:p-8 text-center cursor-pointer bg-slate-50 hover:bg-blue-50/40 transition">
+          <input id="tomo1FileInput" type="file" accept="application/pdf,.pdf" multiple class="hidden" onchange="handleTomo1Files(this.files)" />
+          <svg class="w-10 h-10 mx-auto text-upse-navy/70 mb-2" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+          </svg>
+          <p class="text-sm font-bold text-slate-700">Haz clic aquí o arrastra tus archivos PDF</p>
+          <p class="text-xs text-slate-500 mt-1">Se guardarán en la carpeta <strong>Tareas_Tomo_1_UPSE</strong> de Google Drive con tu usuario</p>
+        </label>
+
+        <div id="tomo1SelectedList" class="hidden space-y-2"></div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <span class="text-xs text-slate-500">No necesitas llenar formularios adicionales: se usará tu sesión actual.</span>
+          <button id="tomo1UploadBtn" type="button" onclick="uploadTomo1Pdfs()" disabled class="px-5 py-2.5 rounded-xl bg-upse-navy hover:bg-slate-800 disabled:opacity-40 disabled:pointer-events-none text-white text-xs sm:text-sm font-extrabold shadow-sm transition flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" /></svg>
+            <span id="tomo1UploadBtnText">Subir PDF(s) a Google Drive</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Comprobante de subida -->
+      <div id="tomo1ReceiptBox" class="hidden rounded-2xl border border-emerald-200 bg-emerald-50 p-5 space-y-2 text-emerald-950"></div>
+
+      <!-- Historial de PDFs subidos -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm sm:text-base font-extrabold text-upse-navy" id="tomo1HistoryTitle">Mis PDFs subidos del Tomo 1</h3>
+            <p class="text-xs text-slate-500" id="tomo1HistorySub">Registro de entregas sincronizadas con Google Drive.</p>
+          </div>
+          <button type="button" onclick="loadTomo1Submissions()" class="px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-100 text-xs font-bold text-slate-700 transition">
+            Actualizar lista
+          </button>
+        </div>
+        <div id="tomo1HistoryList" class="space-y-2 text-xs text-slate-500">
+          Cargando historial…
         </div>
       </div>
     </section>
@@ -2959,7 +3031,7 @@ function listarEntregas_() {
       activeMainSection = sectionName;
       if (sectionName === 'instructor' && !IS_TEACHER) sectionName = 'content';
       activeMainSection = sectionName;
-      ['content', 'activities', 'instructor'].forEach(sec => {
+      ['content', 'activities', 'tomo1', 'instructor'].forEach(sec => {
         const secEl = document.getElementById(`section_${sec}`);
         const btn = document.getElementById(`mainTab_${sec}`);
         if (!secEl || !btn) return;
@@ -2973,6 +3045,8 @@ function listarEntregas_() {
 
       if (sectionName === 'activities') {
         setTimeout(drawMatchingSVG, 40);
+      } else if (sectionName === 'tomo1') {
+        initTomo1Section();
       } else if (sectionName === 'instructor') {
         renderInstructorPanel();
         if (SESSION.api && !remoteUsersLoaded) loadRemoteUsers();
@@ -4425,6 +4499,235 @@ function listarEntregas_() {
       }
       renderInstructorPanel();
       showToast(`Entrega ${folio} eliminada correctamente.`, 'success');
+    }
+
+    // =========================================================================
+    // 11. APARTADO TAREAS TOMO 1 (SUBIDA DE PDFs A GOOGLE DRIVE POR SESIÓN)
+    // =========================================================================
+    let tomo1PendingFiles = [];
+    let tomo1DropBound = false;
+
+    function initTomo1Section() {
+      const nameEl = document.getElementById('tomo1SessionName');
+      const metaEl = document.getElementById('tomo1SessionMeta');
+      if (nameEl) nameEl.textContent = SESSION.name || SESSION.user || 'Usuario';
+      if (metaEl) metaEl.textContent = `Usuario: ${SESSION.user || '—'} · Rol: ${SESSION.role || 'estudiante'}`;
+
+      const hTitle = document.getElementById('tomo1HistoryTitle');
+      const hSub = document.getElementById('tomo1HistorySub');
+      if (IS_TEACHER) {
+        if (hTitle) hTitle.textContent = 'Entregas de Tareas Tomo 1 (Todos los participantes)';
+        if (hSub) hSub.textContent = 'Listado de PDFs subidos a la carpeta Tareas_Tomo_1_UPSE en Google Drive.';
+      }
+
+      if (!tomo1DropBound) {
+        tomo1DropBound = true;
+        const dz = document.getElementById('tomo1DropZone');
+        if (dz) {
+          dz.addEventListener('dragover', (e) => { e.preventDefault(); dz.classList.add('border-upse-navy', 'bg-blue-50'); });
+          dz.addEventListener('dragleave', () => { dz.classList.remove('border-upse-navy', 'bg-blue-50'); });
+          dz.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dz.classList.remove('border-upse-navy', 'bg-blue-50');
+            if (e.dataTransfer && e.dataTransfer.files) handleTomo1Files(e.dataTransfer.files);
+          });
+        }
+      }
+
+      renderTomo1PendingList();
+      loadTomo1Submissions();
+    }
+
+    function handleTomo1Files(fileList) {
+      const files = Array.from(fileList || []);
+      if (!files.length) return;
+
+      files.forEach((file) => {
+        const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+        if (!isPdf) {
+          showToast(`"${file.name}" no es PDF. Solo se permiten archivos .pdf.`, 'error');
+          return;
+        }
+        if (file.size > 8 * 1024 * 1024) {
+          showToast(`"${file.name}" excede el límite de 8 MB.`, 'error');
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          tomo1PendingFiles.push({
+            name: file.name,
+            type: 'application/pdf',
+            size: file.size,
+            base64: ev.target.result
+          });
+          renderTomo1PendingList();
+        };
+        reader.readAsDataURL(file);
+      });
+
+      const inp = document.getElementById('tomo1FileInput');
+      if (inp) inp.value = '';
+    }
+
+    function removeTomo1PendingFile(idx) {
+      tomo1PendingFiles.splice(idx, 1);
+      renderTomo1PendingList();
+    }
+
+    function renderTomo1PendingList() {
+      const box = document.getElementById('tomo1SelectedList');
+      const btn = document.getElementById('tomo1UploadBtn');
+      const btnText = document.getElementById('tomo1UploadBtnText');
+      if (!box || !btn) return;
+
+      if (!tomo1PendingFiles.length) {
+        box.classList.add('hidden');
+        box.innerHTML = '';
+        btn.disabled = true;
+        if (btnText) btnText.textContent = 'Subir PDF(s) a Google Drive';
+        return;
+      }
+
+      box.classList.remove('hidden');
+      btn.disabled = false;
+      if (btnText) btnText.textContent = `Subir ${tomo1PendingFiles.length} PDF${tomo1PendingFiles.length > 1 ? 's' : ''} a Google Drive`;
+
+      box.innerHTML = tomo1PendingFiles.map((f, idx) => `
+        <div class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="px-2 py-0.5 rounded bg-red-100 text-red-700 text-[10px] font-extrabold shrink-0">PDF</span>
+            <span class="text-xs font-bold text-slate-800 truncate">${esc(f.name)}</span>
+            <span class="text-[11px] text-slate-500 shrink-0">(${formatFileSize(f.size)})</span>
+          </div>
+          <button type="button" onclick="removeTomo1PendingFile(${idx})" class="text-xs font-bold text-red-600 hover:text-red-800 px-2 py-1 rounded-lg hover:bg-red-50 transition shrink-0">Quitar</button>
+        </div>
+      `).join('');
+    }
+
+    async function uploadTomo1Pdfs() {
+      if (!tomo1PendingFiles.length) return;
+      const btn = document.getElementById('tomo1UploadBtn');
+      const btnText = document.getElementById('tomo1UploadBtnText');
+      const receipt = document.getElementById('tomo1ReceiptBox');
+      const api = SESSION.api || webhookUrl;
+
+      if (!api) {
+        showToast('No hay conexión configurada con Google Apps Script en esta sesión.', 'error');
+        return;
+      }
+
+      btn.disabled = true;
+      if (btnText) btnText.textContent = 'Subiendo a Google Drive…';
+
+      const subidosOk = [];
+      for (let i = 0; i < tomo1PendingFiles.length; i++) {
+        const f = tomo1PendingFiles[i];
+        if (btnText) btnText.textContent = `Subiendo ${i + 1} de ${tomo1PendingFiles.length}…`;
+        try {
+          const resp = await fetch(api, {
+            method: 'POST',
+            redirect: 'follow',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: 'subir_tomo1',
+              token: SESSION.token || '',
+              files: [f]
+            })
+          });
+          const data = await resp.json();
+          if (data && data.status === 'ok' && Array.isArray(data.files)) {
+            subidosOk.push(...data.files);
+          } else if (data && data.code === 'sesion') {
+            showToast('Tu sesión venció. Vuelve a iniciar sesión para subir archivos.', 'error');
+            setTimeout(logout, 1500);
+            break;
+          } else {
+            showToast((data && data.message) || `No se pudo subir "${f.name}".`, 'error');
+          }
+        } catch (err) {
+          showToast(`Error de conexión al subir "${f.name}".`, 'error');
+        }
+      }
+
+      if (subidosOk.length) {
+        tomo1PendingFiles = [];
+        renderTomo1PendingList();
+        if (receipt) {
+          receipt.classList.remove('hidden');
+          receipt.innerHTML = `
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <strong class="text-sm font-extrabold">¡PDF${subidosOk.length > 1 ? 's' : ''} guardado${subidosOk.length > 1 ? 's' : ''} en Google Drive!</strong>
+              <span class="text-xs font-semibold">Sesión: ${esc(SESSION.name || SESSION.user)} (${esc(SESSION.user)})</span>
+            </div>
+            <ul class="space-y-1 text-xs pt-1">
+              ${subidosOk.map(item => `
+                <li class="flex items-center justify-between gap-2 bg-white/80 rounded-lg px-3 py-1.5 border border-emerald-200">
+                  <span class="font-semibold truncate">${esc(item.archivoNombre)} <span class="text-emerald-700 font-mono">(${esc(item.folio)})</span></span>
+                  <a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" class="font-bold text-upse-navy underline shrink-0">Ver en Drive</a>
+                </li>
+              `).join('')}
+            </ul>
+          `;
+        }
+        showToast(`${subidosOk.length} PDF${subidosOk.length > 1 ? 's' : ''} subido${subidosOk.length > 1 ? 's' : ''} correctamente a Drive.`, 'success');
+        loadTomo1Submissions();
+      } else {
+        renderTomo1PendingList();
+      }
+    }
+
+    async function loadTomo1Submissions() {
+      const listEl = document.getElementById('tomo1HistoryList');
+      if (!listEl) return;
+      const api = SESSION.api || webhookUrl;
+      if (!api) {
+        listEl.innerHTML = '<p class="text-xs text-slate-500">Inicia sesión con conexión a Google Apps Script para ver tus entregas en Drive.</p>';
+        return;
+      }
+
+      listEl.innerHTML = '<p class="text-xs text-slate-500">Consultando entregas en Google Drive…</p>';
+      try {
+        const resp = await fetch(api, {
+          method: 'POST',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'listar_tomo1', token: SESSION.token || '' })
+        });
+        const data = await resp.json();
+        if (data && data.status === 'ok') {
+          renderTomo1History(data.rows || []);
+        } else if (data && data.code === 'sesion') {
+          listEl.innerHTML = '<p class="text-xs text-red-600">Tu sesión expiró. Vuelve a iniciar sesión.</p>';
+        } else {
+          listEl.innerHTML = `<p class="text-xs text-red-600">${esc((data && data.message) || 'No se pudo cargar el historial.')}</p>`;
+        }
+      } catch (err) {
+        listEl.innerHTML = '<p class="text-xs text-red-600">No se pudo conectar con Google Apps Script.</p>';
+      }
+    }
+
+    function renderTomo1History(rows) {
+      const listEl = document.getElementById('tomo1HistoryList');
+      if (!listEl) return;
+      if (!rows.length) {
+        listEl.innerHTML = '<p class="text-xs text-slate-500">Aún no hay PDFs del Tomo 1 registrados.</p>';
+        return;
+      }
+      listEl.innerHTML = rows.map(r => `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-xl border border-slate-200 bg-slate-50">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2 py-0.5 rounded bg-red-100 text-red-700 text-[10px] font-extrabold">PDF</span>
+              <span class="font-bold text-slate-800 truncate">${esc(r.archivoNombre)}</span>
+              <span class="text-[11px] font-mono text-slate-500">${esc(r.folio)}</span>
+            </div>
+            <div class="text-[11px] text-slate-500 mt-0.5">
+              ${IS_TEACHER ? `<strong>${esc(r.nombre)}</strong> (${esc(r.usuario)}) · ` : ''}${esc(r.fecha)}
+            </div>
+          </div>
+          ${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-upse-navy hover:bg-slate-800 text-white text-xs font-bold shrink-0 text-center transition">Abrir en Drive</a>` : ''}
+        </div>
+      `).join('');
     }
   </script>
 </body>
